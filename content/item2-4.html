@@ -1,0 +1,52 @@
+<h3>Інтерактивний режим роботи з контейнерами</h3>
+
+<p>
+  1. Оновлено репозиторій командою <code>git pull</code> та отримано директорію
+  з Python-додатком <code>python-app-starting-setup</code>.
+</p>
+<img
+  src="images/26.png"
+  alt="Оновлення репозиторію"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено <code>Dockerfile</code> на базі образу
+  <code>python:3.12-slim</code> для запуску скрипту <code>rng.py</code>.
+</p>
+<img
+  src="images/27.png"
+  alt="Створення Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Зібрано образ <code>python-app-1</code> командою
+  <code>sudo docker build -t python-app-1 .</code>.
+</p>
+<img
+  src="images/28.png"
+  alt="Збірка образу python-app-1"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено список локальних образів (<code>sudo docker images</code>) та
+  підтверджено наявність <code>python-app-1:latest</code>.
+</p>
+<img
+  src="images/29.png"
+  alt="Список образів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Запущено контейнер в інтерактивному режимі командою
+  <code>sudo docker run -it python-app-1:latest</code>, введено мінімальне та
+  максимальне числа і отримано згенерований результат.
+</p>
+<img
+  src="images/30.png"
+  alt="Інтерактивний запуск контейнера"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

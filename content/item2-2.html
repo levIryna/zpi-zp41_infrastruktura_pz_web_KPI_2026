@@ -1,0 +1,64 @@
+<h3>Створення власного образу та розгортання вебдодатку (Course Goal)</h3>
+
+<p>
+  1. Оновлено локальний репозиторій командою <code>git pull</code> та виконано
+  перехід у директорію проєкту <code>nodejs-app-starting-setup</code>.
+</p>
+<img
+  src="images/14.png"
+  alt="Оновлення репозиторію та перехід у папку"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено <code>Dockerfile</code> на базі образу <code>node</code>,
+  скопійовано файли проєкту, встановлено залежності (<code>npm install</code>)
+  та відкрито порт 80.
+</p>
+<img
+  src="images/15.png"
+  alt="Створення Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Зібрано власний Docker-образ із назвою
+  <code>section-2-node-app</code> командою
+  <code>sudo docker build -t section-2-node-app .</code>.
+</p>
+<img
+  src="images/16.png"
+  alt="Збірка образу section-2-node-app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено список локальних образів (<code>sudo docker images</code>) та
+  підтверджено наявність новоствореного образу
+  <code>section-2-node-app:latest</code>.
+</p>
+<img
+  src="images/17.png"
+  alt="Перевірка списку образів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Запущено контейнер із перенаправленням порту 3000 хоста на порт 80
+  контейнера (<code>sudo docker run -p 3000:80 ...</code>).
+</p>
+<img
+  src="images/18.png"
+  alt="Запуск контейнера з прокиданням портів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Відкрито вебдодаток «My Course Goal» у браузері за зовнішньою IP-адресою
+  віртуальної машини на порту 3000.
+</p>
+<img
+  src="images/19.png"
+  alt="Вебдодаток у браузері"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

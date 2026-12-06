@@ -1,0 +1,83 @@
+<h3>Створення образу (Image) та запуск контейнера Node.js</h3>
+
+<p>
+  1. Склоновано репозиторій із проєктом та виконано перехід у робочу директорію
+  <code>first-demo-starting-setup</code>.
+</p>
+<img
+  src="images/3.png"
+  alt="Клонування репозиторію"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено файл <code>Dockerfile</code> з інструкціями для розгортання
+  Node.js додатку на порту 3000.
+</p>
+<img
+  src="images/4.png"
+  alt="Створення Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перевірено наявність <code>Dockerfile</code> та всіх файлів проєкту в
+  директорії командою <code>ls -la</code>.
+</p>
+<img
+  src="images/5.png"
+  alt="Перевірка файлів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено збірку Docker-образу командою <code>sudo docker build .</code> та
+  завантажено базовий образ <code>node:14</code>.
+</p>
+<img
+  src="images/6.png"
+  alt="Перша збірка образу"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено список локальних образів (<code>sudo docker images</code>) після
+  завершення збірки.
+</p>
+<img
+  src="images/7.png"
+  alt="Список образів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Повторно зібрано образ із присвоєнням тегу <code>my-node-app</code> (<code
+    >sudo docker build -t my-node-app .</code
+  >).
+</p>
+<img
+  src="images/8.png"
+  alt="Збірка образу з тегом"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перевірено, що новий образ <code>my-node-app:latest</code> успішно з'явився
+  у списку образів.
+</p>
+<img
+  src="images/9.png"
+  alt="Перевірка тегованого образу"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Запущено контейнер у фоновому режимі з прокиданням порту 3000 (<code
+    >sudo docker run -d -p 3000:3000 --name my-app-container my-node-app</code
+  >) та отримано зовнішню IP-адресу ВМ для доступу до додатку.
+</p>
+<img
+  src="images/10.png"
+  alt="Запуск контейнера та IP"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

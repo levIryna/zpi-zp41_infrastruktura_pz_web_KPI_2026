@@ -1,0 +1,25 @@
+<h3>Автоматичне видалення контейнерів (--rm) та інспектування</h3>
+
+<p>
+  1. Запущено контейнер із прапорцем автоматичного видалення
+  <code>sudo docker run -d --rm f64f11474658</code>, після чого його зупинено
+  (<code>sudo docker stop 184f05d85c70</code>) та перевірено через
+  <code>sudo docker ps -a</code>, що контейнер зник автоматично без ручного
+  видалення.
+</p>
+<img
+  src="images/38.png"
+  alt="Автоматичне видалення контейнера після зупинки"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Отримано детальну системну інформацію про конфігурацію та стан запущеного
+  контейнера командою <code>sudo docker inspect 20d5d603530a</code>.
+</p>
+<img
+  src="images/39.png"
+  alt="Інспектування контейнера docker inspect"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>
+```[cite: 39, 40]

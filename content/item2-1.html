@@ -1,0 +1,33 @@
+<h3>Використання готових зовнішніх образів (External Pre-built Images)</h3>
+
+<p>
+  1. Завантажено та запущено готовий офіційний образ <code>node</code> у
+  інтерактивному режимі командою <code>sudo docker run -it node</code>.
+</p>
+<img
+  src="images/11.png"
+  alt="Запуск готового образу node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перевірено локальну систему командою <code>node -v</code>: сам Node.js на
+  віртуальній машині не встановлений, оскільки він ізольовано працював лише
+  всередині контейнера.
+</p>
+<img
+  src="images/12.png"
+  alt="Перевірка відсутності Node.js на хості"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Переглянуто список усіх контейнерів (<code>sudo docker ps -a</code>) та
+  підтверджено, що контейнер із зовнішнього образу <code>node</code> завершив
+  роботу після виходу з інтерактивного режиму.
+</p>
+<img
+  src="images/13.png"
+  alt="Список усіх контейнерів"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

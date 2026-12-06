@@ -1,0 +1,71 @@
+<h3>Видалення контейнерів та образів Docker</h3>
+
+<p>
+  1. Перевірено активні контейнери (<code>sudo docker ps</code>) та зупинено
+  працюючий контейнер командою <code>sudo docker stop 699470ff9756</code>.
+</p>
+<img
+  src="images/31.png"
+  alt="Зупинка активного контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Переглянуто повний список усіх зупинених контейнерів командою
+  <code>sudo docker ps -a</code>.
+</p>
+<img
+  src="images/32.png"
+  alt="Список усіх контейнерів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Видалено окремий контейнер за його ідентифікатором командою
+  <code>sudo docker rm b87137657819</code>.
+</p>
+<img
+  src="images/33.png"
+  alt="Видалення окремого контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Очищено всі інші зупинені контейнери одночасно за допомогою команди
+  <code>sudo docker container prune</code>.
+</p>
+<img
+  src="images/34.png"
+  alt="Масове видалення зупинених контейнерів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено список локальних образів (<code>sudo docker images</code>),
+  переконавшись, що вони більше не використовуються жодним контейнером.
+</p>
+<img
+  src="images/35.png"
+  alt="Перевірка вільних образів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Видалено образ <code>hello-world:latest</code> командою
+  <code>sudo docker rmi hello-world:latest</code>.
+</p>
+<img
+  src="images/36.png"
+  alt="Видалення образу hello-world"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Очищено невикористовувані проміжні (dangling) шари образів командою
+  <code>sudo docker image prune</code>.
+</p>
+<img
+  src="images/37.png"
+  alt="Очищення проміжних образів"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -1,0 +1,63 @@
+<h3>Керування життєвим циклом контейнерів та перегляд логів</h3>
+
+<p>
+  1. Перевірено список активних контейнерів командою
+  <code>sudo docker ps</code>.
+</p>
+<img
+  src="images/20.png"
+  alt="Активні контейнери"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Переглянуто повний список усіх створених та зупинених контейнерів за
+  допомогою <code>sudo docker ps -a</code>.
+</p>
+<img
+  src="images/21.png"
+  alt="Усі контейнери"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Виведено довідку щодо доступних параметрів команди
+  <code>docker ps</code> (<code>sudo docker ps --help</code>).
+</p>
+<img
+  src="images/22.png"
+  alt="Довідка docker ps"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Зупинено працюючий контейнер командою
+  <code>sudo docker stop 699470ff9756</code> та перевірено відсутність активних
+  контейнерів.
+</p>
+<img
+  src="images/23.png"
+  alt="Зупинка контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Повторно запущено зупинений контейнер командою
+  <code>sudo docker start 699470ff9756</code> у фоновому режимі.
+</p>
+<img
+  src="images/24.png"
+  alt="Запуск існуючого контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Перевірено логи роботи контейнера за допомогою команди
+  <code>sudo docker logs 699470ff9756</code>.
+</p>
+<img
+  src="images/25.png"
+  alt="Логи контейнера"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>
+```[cite: 21, 22, 23, 24, 25, 26]

@@ -1,0 +1,105 @@
+<h3>Практичне завдання: контейнеризація Node.js та Python додатків</h3>
+
+<p>
+  1. Перейшли до директорії <code>assignment-problem/node-app/</code> та
+  створили <code>Dockerfile</code> на базі образу <code>node</code> для запуску
+  <code>server.js</code>.
+</p>
+<img
+  src="images/40.png"
+  alt="Створення Dockerfile для Node-додатку"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Зібрали образ <code>assignment-node-image</code> командою
+  <code>sudo docker build -t assignment-node-image .</code>.
+</p>
+<img
+  src="images/41.png"
+  alt="Збірка образу assignment-node-image"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перевірили наявність новоствореного образу
+  <code>assignment-node-image:latest</code> у списку локальних образів (<code
+    >sudo docker images</code
+  >).
+</p>
+<img
+  src="images/42.png"
+  alt="Перевірка створеного образу"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запустили контейнер у фоновому режимі командою
+  <code>sudo docker run -d assignment-node-image:latest</code>.
+</p>
+<img
+  src="images/43.png"
+  alt="Запуск Node-контейнера у фоновому режимі"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірили статус запущеного контейнера командою
+  <code>sudo docker ps</code>.
+</p>
+<img
+  src="images/44.png"
+  alt="Перевірка статусу контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Перевірили роботу веб-додатку у браузері, отримавши повідомлення
+  <em>«Hello from inside the very basic Node app!»</em>.
+</p>
+<img
+  src="images/45.png"
+  alt="Робота Node-додатку в браузері"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Зупинили контейнер командою <code>sudo docker stop 2a9ef7afd0ff</code>.
+</p>
+<img
+  src="images/46.png"
+  alt="Зупинка Node-контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Видалили всі зупинені контейнери командою
+  <code>sudo docker container prune</code>.
+</p>
+<img
+  src="images/47.png"
+  alt="Очищення зупинених контейнерів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Запустили Python-додаток в інтерактивному режимі з автоматичним видаленням
+  після завершення (<code
+    >sudo docker run -it --rm assigment-python-app:latest</code
+  >) та перевірили активні контейнери (<code>sudo docker ps</code>).
+</p>
+<img
+  src="images/48.png"
+  alt="Інтерактивний запуск Python-контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  10. Зупинили залишковий фоновий контейнер командою
+  <code>sudo docker stop</code>.
+</p>
+<img
+  src="images/49.png"
+  alt="Зупинка залишкового контейнера"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>
