@@ -1,0 +1,68 @@
+<h3>
+  Налаштування збереження даних (Volumes), автентифікації MongoDB та Live-Reload
+  для розробки
+</h3>
+
+<p>
+  1. Запущено контейнер <code>mongodb</code> у мережі <code>goals-net</code> із
+  підключенням іменованого тому <code>data:/data/db</code> та змінними
+  середовища для автентифікації (<code>MONGO_INITDB_ROOT_USERNAME</code>,
+  <code>MONGO_INITDB_ROOT_PASSWORD</code>).
+</p>
+<img
+  src="images/119.png"
+  alt="Запуск MongoDB з томом та автентифікацією"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Оновлено рядок підключення Mongoose у бекенді з урахуванням облікових даних
+  користувача та параметру <code>?authSource=admin</code>.
+</p>
+<img
+  src="images/120.png"
+  alt="Рядок підключення Mongoose з автентифікацією"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перезібрано Docker-образ бекенду <code>goals-node</code> командою
+  <code>sudo docker build -t goals-node .</code>.
+</p>
+<img
+  src="images/121.png"
+  alt="Перезбірка образу goals-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено контейнер бекенду <code>goals-backend</code> у мережі
+  <code>goals-net</code> із пробросом порту <code>80:80</code>.
+</p>
+<img
+  src="images/122.png"
+  alt="Запуск контейнера goals-backend"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перезапущено <code>goals-backend</code> із підключенням Bind Mount
+  директорії коду, іменованого тому <code>logs:/app/logs</code> та анонімного
+  тому <code>/app/node_modules</code> для розробки з живим оновленням.
+</p>
+<img
+  src="images/123.png"
+  alt="Запуск goals-backend з Bind Mount та томами"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Запущено контейнер фронтенду <code>goals-frontend</code> із підключенням
+  Bind Mount директорії <code>frontend/src:/app/src</code> для автоматичного
+  перезавантаження інтерфейсу при зміні коду.
+</p>
+<img
+  src="images/124.png"
+  alt="Запуск goals-frontend з Bind Mount для src"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

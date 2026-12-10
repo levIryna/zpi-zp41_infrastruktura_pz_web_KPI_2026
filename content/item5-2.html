@@ -1,0 +1,98 @@
+<h3>
+  Налаштування мережі Docker (<code>goals-net</code>) та виправлення звернень
+  між Frontend і Backend
+</h3>
+
+<p>
+  1. Оновлено рядок підключення до бази даних у коді бекенду на ім'я контейнера
+  <code>mongodb</code> (<code>mongodb://mongodb:27017/course-goals</code>).
+</p>
+<img
+  src="images/110.png"
+  alt="Налаштування підключення до mongodb у коді"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перезібрано Docker-образ бекенду <code>goals-node</code> командою
+  <code>sudo docker build -t goals-node .</code>.
+</p>
+<img
+  src="images/111.png"
+  alt="Перезбірка образу goals-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Змінено URL запитів у коді фронтенду на
+  <code>http://goals-backend/goals</code> для тестування звернення за іменем
+  контейнера.
+</p>
+<img
+  src="images/112.png"
+  alt="Використання імені контейнера goals-backend у фронтенді"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>4. Перезібрано Docker-образ фронтенду <code>goals-react</code>.</p>
+<img
+  src="images/113.png"
+  alt="Перезбірка образу goals-react"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Запущено контейнер <code>goals-frontend</code> у мережі
+  <code>goals-net</code> командою
+  <code
+    >sudo docker run --name goals-frontend -it --rm -d --network goals-net
+    goals-react</code
+  >.
+</p>
+<img
+  src="images/114.png"
+  alt="Запуск goals-frontend у мережі goals-net"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Зафіксовано помилку <code>net::ERR_NAME_NOT_RESOLVED</code> у консолі
+  браузера, оскільки React-код виконується на стороні клієнта, який не має
+  доступу до внутрішнього DNS мережі Docker.
+</p>
+<img
+  src="images/115.png"
+  alt="Помилка ERR_NAME_NOT_RESOLVED у браузері"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Повернуто звернення до бекенду у коді фронтенду на
+  <code>http://localhost/goals/</code>.
+</p>
+<img
+  src="images/116.png"
+  alt="Виправлення URL на localhost у коді фронтенду"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Перезібрано образ фронтенду <code>goals-react</code> із коректними адресами
+  API.
+</p>
+<img
+  src="images/117.png"
+  alt="Повторна збірка образу goals-react"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Запущено контейнер <code>goals-backend</code> у мережі
+  <code>goals-net</code> із пробросом порту <code>-p 80:80</code> для прийому
+  запитів із браузера.
+</p>
+<img
+  src="images/118.png"
+  alt="Запуск goals-backend у мережі goals-net з портом 80:80"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

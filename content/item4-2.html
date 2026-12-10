@@ -1,0 +1,107 @@
+<h3>
+  Міжконтейнерна взаємодія (Container-to-Container Communication) та власні
+  мережі Docker
+</h3>
+
+<p>
+  1. Завантажено та запущено офіційний образ бази даних MongoDB у фоновому
+  режимі під ім'ям <code>mongo-db</code> командою
+  <code>sudo docker run -d --name mongo-db mongo</code>.
+</p>
+<img
+  src="images/89.png"
+  alt="Запуск контейнера MongoDB"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Виконано інспектування контейнера <code>mongo-db</code> командою
+  <code>sudo docker inspect mongo-db</code>.
+</p>
+<img
+  src="images/90.png"
+  alt="Інспектування контейнера mongo-db"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Отримано внутрішню IP-адресу контейнера бази даних у стандартній мережі
+  Docker (<code>172.17.0.2</code>).
+</p>
+<img
+  src="images/91.png"
+  alt="IP-адреса контейнера mongo-db"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Прописано IP-адресу <code>172.17.0.2</code> у рядку підключення Mongoose
+  для тестування прямого з'єднання між контейнерами.
+</p>
+<img
+  src="images/92.png"
+  alt="Підключення до MongoDB за IP-адресою"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перезібрано образ <code>favorite-node</code> із оновленою конфігурацією
+  підключення.
+</p>
+<img
+  src="images/93.png"
+  alt="Перезбірка образу favorite-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Запущено контейнер додатку <code>favorite</code> із пробросом порту
+  <code>3000:3000</code>.
+</p>
+<img
+  src="images/94.png"
+  alt="Запуск контейнера favorite"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перевірено успішне підключення до бази даних через Postman запитом
+  <code>GET localhost:3000/favorites</code> (статус <code>200 OK</code>).
+</p>
+<img
+  src="images/95.png"
+  alt="Перевірка роботи ендпоінту /favorites у Postman"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Створено власну мережу <code>favorites-net</code> (<code
+    >sudo docker network create favorites-net</code
+  >) та запущено в ній контейнер <code>mongo-db</code>.
+</p>
+<img
+  src="images/96.png"
+  alt="Створення мережі favorites-net та запуск mongo-db"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Замінено IP-адресу в коді на ім'я контейнера
+  <code>mongo-db</code> (<code>mongodb://mongo-db:27017/swfavorites</code>) для
+  автоматичного DNS-розпізнавання всередині мережі.
+</p>
+<img
+  src="images/97.png"
+  alt="Використання імені контейнера mongo-db у коді"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  10. Запущено перезібраний контейнер <code>favorite</code> у тій самій мережі
+  <code>--network favorites-net</code>.
+</p>
+<img
+  src="images/98.png"
+  alt="Запуск контейнера favorite у мережі favorites-net"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

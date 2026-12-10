@@ -1,0 +1,35 @@
+<h3>Налаштування та запуск додатку для роботи з томами даних (Data Volumes)</h3>
+
+<p>
+  1. У директорії <code>data-volumes-01-starting-setup</code> створено
+  <code>Dockerfile</code> на базі образу <code>node:14</code> із встановленням
+  залежностей та відкриттям порту <code>80</code>.
+</p>
+<img
+  src="images/50.png"
+  alt="Створення Dockerfile для feedback-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Зібрано образ <code>feedback-node</code> командою
+  <code>sudo docker build -t feedback-node .</code>.
+</p>
+<img
+  src="images/51.png"
+  alt="Збірка образу feedback-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Запущено контейнер <code>feedback-app</code> у фоновому режимі з пробросом
+  портів <code>3001:80</code> та автоматичним видаленням після зупинки (<code
+    >sudo docker run -p 3001:80 -d --name feedback-app --rm
+    feedback-node:latest</code
+  >).
+</p>
+<img
+  src="images/52.png"
+  alt="Запуск контейнера feedback-app"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -14,7 +14,7 @@ const MENU_DATA = [
     id: "item2",
     label: "Секція 2",
     subItems: [
-      { id: "item2-1", label: "Урок 1-19", file: "content/item2-1.html" },
+      { id: "item2-1", label: "Урок 19", file: "content/item2-1.html" },
       { id: "item2-2", label: "Урок 20-22", file: "content/item2-2.html" },
       { id: "item2-3", label: "Урок 23-30", file: "content/item2-3.html" },
       { id: "item2-4", label: "Урок 31", file: "content/item2-4.html" },
@@ -31,18 +31,29 @@ const MENU_DATA = [
     id: "item3",
     label: "Секція 3",
     subItems: [
-      { id: "item3-1", label: "item3.1", file: "content/item3-1.html" },
+      { id: "item3-1", label: "Урок 42-26", file: "content/item3-1.html" },
+      { id: "item3-2", label: "Урок 47-51", file: "content/item3-2.html" },
+      { id: "item3-3", label: "Урок 52-55", file: "content/item3-3.html" },
+      { id: "item3-4", label: "Урок 56-67", file: "content/item3-4.html" },
+      { id: "item3-5", label: "Урок 58-65", file: "content/item3-5.html" },
     ],
   },
   {
     id: "item4",
     label: "Секція 4",
-    subItems: [],
+    subItems: [
+      { id: "item4-1", label: "Урок 66-72", file: "content/item4-1.html" },
+      { id: "item4-2", label: "Урок 73-78", file: "content/item4-2.html" },
+    ],
   },
   {
     id: "item5",
     label: "Секція 5",
-    subItems: [],
+    subItems: [
+      { id: "item5-1", label: "Урок 79-83", file: "content/item5-1.html" },
+      { id: "item5-2", label: "Урок 84-85", file: "content/item5-2.html" },
+      { id: "item5-3", label: "Урок 86-90", file: "content/item5-3.html" },
+    ],
   },
   {
     id: "item6",

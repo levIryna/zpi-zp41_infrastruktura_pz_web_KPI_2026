@@ -1,0 +1,54 @@
+<h3>Використання Bind Mounts та оновлення коду в реальному часі</h3>
+
+<p>
+  1. Запущено контейнер із підключенням Bind Mount для директорії проєкту,
+  іменованим томом <code>feedback</code> та окремим анонімним томом
+  <code>/app/node_modules</code> для збереження залежностей всередині
+  контейнера.
+</p>
+<img
+  src="images/64.png"
+  alt="Запуск контейнера з Bind Mount та анонімним томом node_modules"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Альтернативний запуск із використанням скорочення
+  <code>$(pwd):/app</code> для підключення поточної робочої директорії.
+</p>
+<img
+  src="images/65.png"
+  alt="Запуск контейнера з $(pwd):/app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перевірено початковий вигляд веб-сторінки із заголовком
+  <em>«Your Feedback»</em>.
+</p>
+<img
+  src="images/66.png"
+  alt="Початковий вигляд сторінки"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Змінено текст заголовка в локальному HTML-файлі на
+  <code>Your Feedback is here</code> без перезбірки образу.
+</p>
+<img
+  src="images/67.png"
+  alt="Редагування заголовка в коді"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Оновлено сторінку в браузері та підтверджено миттєве відображення змін (<em
+    >«Your Feedback is here»</em
+  >) завдяки Bind Mount.
+</p>
+<img
+  src="images/68.png"
+  alt="Оновлена сторінка в браузері"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

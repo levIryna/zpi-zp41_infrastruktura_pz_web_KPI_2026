@@ -1,0 +1,108 @@
+<h3>Робота з анонімними та іменованими томами (Anonymous & Named Volumes)</h3>
+
+<p>
+  1. Додано інструкцію <code>VOLUME ["/app/feedback"]</code> у
+  <code>Dockerfile</code> для налаштування анонімного тому зберігання даних.
+</p>
+<img
+  src="images/53.png"
+  alt="Додавання інструкції VOLUME у Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перевірено активні контейнери (<code>sudo docker ps</code>) та зупинено
+  попередній контейнер <code>feedback-app</code> командою
+  <code>sudo docker stop c20dcc116c84</code>.
+</p>
+<img
+  src="images/54.png"
+  alt="Зупинка контейнера feedback-app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Видалено старий образ <code>feedback-node:latest</code> командою
+  <code>sudo docker rmi feedback-node:latest</code>.
+</p>
+<img
+  src="images/55.png"
+  alt="Видалення попереднього образу feedback-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Зібрано новий образ із тегом <code>feedback-node:volumes</code> командою
+  <code>sudo docker build -t feedback-node:volumes .</code>.
+</p>
+<img
+  src="images/56.png"
+  alt="Збірка образу feedback-node:volumes"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Запущено контейнер із новим образом на порту <code>3000</code> командою
+  <code
+    >sudo docker run -d -p 3000:80 --rm --name feedback-app
+    feedback-node:volumes</code
+  >.
+</p>
+<img
+  src="images/57.png"
+  alt="Запуск контейнера feedback-node:volumes"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Створено тестовий запис у веб-інтерфейсі додатку (<code>title1</code> /
+  <code>document1</code>) для перевірки збереження файлів.
+</p>
+<img
+  src="images/58.png"
+  alt="Збереження даних у веб-додатку"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перевірено створений Docker-том командою
+  <code>sudo docker volume ls</code>.
+</p>
+<img
+  src="images/59.png"
+  alt="Список томів Docker"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Видалено інструкцію анонімного тому з <code>Dockerfile</code> для переходу
+  до використання іменованих томів.
+</p>
+<img
+  src="images/60.png"
+  alt="Редагування Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Зупинено контейнер, видалено старий образ та перезібрано
+  <code>feedback-node:volumes</code>.
+</p>
+<img
+  src="images/61.png"
+  alt="Перезбірка образу без інструкції VOLUME"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  10. Запущено контейнер з іменованим томом <code>feedback</code> командою
+  <code
+    >sudo docker run -d -p 3000:80 --rm --name feedback-app -v
+    feedback:/app/feedback feedback-node:volumes</code
+  >.
+</p>
+<img
+  src="images/62.png"
+  alt="Запуск контейнера з іменованим томом"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -1,0 +1,78 @@
+<h3>
+  Мережі в Docker (Networking): взаємодія контейнера із зовнішнім API та
+  хост-машиною
+</h3>
+
+<p>
+  1. У директорії <code>networks-starting-setup</code> виконано збірку образу
+  <code>favorite-node</code> командою
+  <code>sudo docker build -t favorite-node .</code>.
+</p>
+<img
+  src="images/82.png"
+  alt="Збірка образу favorite-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Повторна перевірка збірки образу <code>favorite-node</code> із
+  використанням кешу проміжних шарів Docker.
+</p>
+<img
+  src="images/83.png"
+  alt="Кешована збірка образу favorite-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Запущено контейнер <code>favorite</code> у фоновому режимі з пробросом
+  порту <code>3000:3000</code> командою
+  <code>sudo docker run --name favorite -d --rm -p 3000:3000 favorite-node</code
+  >.
+</p>
+<img
+  src="images/84.png"
+  alt="Запуск контейнера favorite"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено роботу зовнішніх запитів з контейнера через Postman на ендпоінт
+  <code>GET localhost:3000/movies</code> (статус <code>200 OK</code>).
+</p>
+<img
+  src="images/85.png"
+  alt="Тестування ендпоінту /movies у Postman"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено роботу ендпоінту <code>GET localhost:3000/people</code> у
+  Postman (статус <code>200 OK</code>).
+</p>
+<img
+  src="images/86.png"
+  alt="Тестування ендпоінту /people у Postman"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Початкова конфігурація підключення до бази даних MongoDB за адресою
+  <code>mongodb://localhost:27017/swfavorites</code> у коді додатку.
+</p>
+<img
+  src="images/87.png"
+  alt="Підключення до MongoDB через localhost"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Замінено <code>localhost</code> на спеціальний домен
+  <code>host.docker.internal</code> для звернення з контейнера до бази даних,
+  запущеної на хост-машині.
+</p>
+<img
+  src="images/88.png"
+  alt="Налаштування host.docker.internal для MongoDB"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -1,0 +1,72 @@
+<h3>Змінні середовища (ENV) та аргументи збірки (ARG) у Docker</h3>
+
+<p>
+  1. Оновлено файл <code>server.js</code> для використання змінної середовища
+  порту при запуску сервера.
+</p>
+<img
+  src="images/75.png"
+  alt="Налаштування порту в server.js"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Додано інструкцію <code>EXPOSE $PORT</code> у <code>Dockerfile</code> для
+  динамічного відкриття порту.
+</p>
+<img
+  src="images/76.png"
+  alt="Використання змінної $PORT у Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Зібрано образ із тегом <code>feedback-note:env</code> командою
+  <code>sudo docker build -t feedback-note:env .</code>.
+</p>
+<img
+  src="images/77.png"
+  alt="Збірка образу feedback-note:env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено контейнер на базі зібраного образу
+  <code>feedback-note:env</code> із підключеними томами.
+</p>
+<img
+  src="images/78.png"
+  alt="Запуск контейнера feedback-note:env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Додано аргумент часу збірки <code>ARG</code> та змінну
+  <code>ENV PORT</code> у <code>Dockerfile</code> для гнучкої конфігурації порту
+  за замовчуванням.
+</p>
+<img
+  src="images/79.png"
+  alt="Налаштування ARG та ENV у Dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Зібрано образ <code>feedback-node:web-app</code> зі значенням порту за
+  замовчуванням.
+</p>
+<img
+  src="images/80.png"
+  alt="Збірка образу feedback-node:web-app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Зібрано образ <code>feedback-node:dev</code> із передачею аргументу під час
+  збірки за допомогою прапорця <code>--build-arg DEFAULT_PORT=8080</code>.
+</p>
+<img
+  src="images/81.png"
+  alt="Збірка образу з передачею --build-arg"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

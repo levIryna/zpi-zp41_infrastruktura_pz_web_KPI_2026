@@ -1,0 +1,63 @@
+<h3>Томи лише для читання (Read-Only Volumes) та управління томами Docker</h3>
+
+<p>
+  1. Створено локальні директорії <code>temp</code> і <code>feedback</code> та
+  запущено контейнер із монтуванням коду проєкту в режимі лише для читання
+  (<code>-v "$(pwd):/app:ro"</code>) і окремими томами для тимчасових файлів та
+  залежностей.
+</p>
+<img
+  src="images/69.png"
+  alt="Запуск контейнера з Read-Only Bind Mount"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Переглянуто довідку команд управління томами за допомогою
+  <code>sudo docker volume --help</code>.
+</p>
+<img
+  src="images/70.png"
+  alt="Довідка docker volume --help"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Виведено список усіх наявних анонімних та іменованих томів командою
+  <code>sudo docker volume ls</code>.
+</p>
+<img
+  src="images/71.png"
+  alt="Список томів docker volume ls"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено параметри створення нових томів командою
+  <code>sudo docker volume create --help</code>.
+</p>
+<img
+  src="images/72.png"
+  alt="Довідка docker volume create --help"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Отримано детальну інформацію про точку монтування та драйвер іменованого
+  тому <code>feedback</code> командою <code>sudo docker inspect feedback</code>.
+</p>
+<img
+  src="images/73.png"
+  alt="Інспектування тому feedback"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Видалено іменований том <code>feedback</code> командою
+  <code>sudo docker volume rm feedback</code>.
+</p>
+<img
+  src="images/74.png"
+  alt="Видалення тому feedback"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

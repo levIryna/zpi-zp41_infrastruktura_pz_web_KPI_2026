@@ -1,0 +1,114 @@
+<h3>
+  Багатоконтейнерні додатки (Multi-Container Applications): розгортання Backend
+  та Frontend
+</h3>
+
+<p>
+  1. Створено <code>Dockerfile</code> для Node.js бекенд-сервісу з відкриттям
+  порту <code>80</code>.
+</p>
+<img
+  src="images/99.png"
+  alt="Dockerfile для бекенду"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Зібрано Docker-образ бекенду <code>goals-node</code> командою
+  <code>sudo docker build -t goals-node .</code>.
+</p>
+<img
+  src="images/100.png"
+  alt="Збірка образу goals-node"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Налаштовано підключення до MongoDB у коді бекенду через
+  <code>host.docker.internal:27017</code>.
+</p>
+<img
+  src="images/101.png"
+  alt="Налаштування підключення до MongoDB у коді"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено контейнер бекенду <code>goals-backend</code> у фоновому режимі.
+</p>
+<img
+  src="images/102.png"
+  alt="Запуск контейнера goals-backend"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено статус запущених контейнерів (<code>goals-backend</code> та
+  <code>mongodb</code>) і виконано перезапуск бекенду для пробросу порту.
+</p>
+<img
+  src="images/103.png"
+  alt="Перевірка та зупинка контейнера goals-backend"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Повторно запущено контейнер <code>goals-backend</code> із пробросом порту
+  <code>-p 80:80</code>.
+</p>
+<img
+  src="images/104.png"
+  alt="Запуск goals-backend з портом 80:80"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перейшли до директорії <code>frontend</code> для конфігурації клієнтської
+  частини додатку.
+</p>
+<img
+  src="images/105.png"
+  alt="Перехід у директорію frontend"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Створено <code>Dockerfile</code> для React-додатку з відкриттям порту
+  <code>3000</code>.
+</p>
+<img
+  src="images/106.png"
+  alt="Dockerfile для фронтенду"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Зібрано Docker-образ фронтенду <code>goals-react</code> командою
+  <code>sudo docker build -t goals-react .</code>.
+</p>
+<img
+  src="images/107.png"
+  alt="Збірка образу goals-react"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  10. Запущено контейнер фронтенду <code>goals-frontend</code> в інтерактивному
+  фоновому режимі з портом <code>3000:3000</code>.
+</p>
+<img
+  src="images/108.png"
+  alt="Запуск контейнера goals-frontend"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  11. Перевірено спільну роботу всіх трьох контейнерів
+  (<code>goals-frontend</code>, <code>goals-backend</code> та
+  <code>mongodb</code>) командою <code>sudo docker ps</code>.
+</p>
+<img
+  src="images/109.png"
+  alt="Список усіх запущених контейнерів проєкту"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>
