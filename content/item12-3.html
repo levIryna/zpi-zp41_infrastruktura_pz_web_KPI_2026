@@ -1,0 +1,84 @@
+<h3>
+  Робота з мітками (Labels), декларативні маніфести YAML та налаштування
+  Liveness Probe у Kubernetes
+</h3>
+
+<p>
+  1. Переглянуто поточні мітки подів (<code>--show-labels</code>), призначено
+  нову мітку <code>env=prod</code> усім подам із селектором
+  <code>app=node-app</code> та відфільтровано поди за новою міткою.
+</p>
+<img
+  src="images/173.png"
+  alt="Призначення та фільтрація міток подів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перезаписано значення мітки на <code>env=staging</code> з прапорцем
+  <code>--overwrite</code>, після чого видалено мітку
+  <code>env</code> (<code>env-</code>) та перевірено оновлений список міток.
+</p>
+<img
+  src="images/174.png"
+  alt="Оновлення та видалення міток подів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Створено декларативний маніфест <code>deployment.yaml</code> для
+  розгортання <code>node-app-declarative</code> на 2 репліки з налаштованою
+  перевіркою життєздатності <code>livenessProbe</code> (HTTP GET на
+  <code>:3000/</code>).
+</p>
+<img
+  src="images/175.png"
+  alt="Створення декларативного файлу deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Створено маніфест <code>service.yaml</code> для сервісу типу
+  <code>NodePort</code> (<code>node-app-service</code>), що спрямовує трафік на
+  порт <code>3000</code> подів із міткою <code>app: node-app</code>.
+</p>
+<img
+  src="images/176.png"
+  alt="Створення декларативного файлу service.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Застосовано конфігурацію розгортання командою
+  <code>kubectl apply -f deployment.yaml</code> (та зафіксовано синтаксичну
+  помилку при спробі виклику <code>kubectl apply</code> без прапорця
+  <code>-f</code> для <code>service.yaml</code>).
+</p>
+<img
+  src="images/177.png"
+  alt="Застосування маніфесту deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Перевірено загальний стан усіх об'єктів у кластері
+  (<code>Deployment</code>, <code>Service</code>, <code>Pods</code>) командою
+  <code>kubectl get deployment,service,pods</code>.
+</p>
+<img
+  src="images/178.png"
+  alt="Перевірка стану Deployment, Service та Pods"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перевірено конфігурацію перевірки стану (<code
+    >Liveness: http-get http://:3000/</code
+  >) у детальному описі подів за допомогою
+  <code>kubectl describe pod -l app=node-app</code>.
+</p>
+<img
+  src="images/179.png"
+  alt="Перевірка параметрів Liveness Probe у подах"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

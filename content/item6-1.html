@@ -1,0 +1,65 @@
+<h3>Docker Compose: оркестрація сервісу MongoDB та змінних середовища</h3>
+
+<p>
+  1. Перевірено встановлену версію Docker Compose командою
+  <code>docker compose version</code> (версія <code>v5.8.1</code>).
+</p>
+<img
+  src="images/125.png"
+  alt="Перевірка версії Docker Compose"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено директорію <code>env</code> та файл <code>mongo.env</code> із
+  обліковими даними адміністратора бази даних
+  (<code>MONGO_INITDB_ROOT_USERNAME</code>,
+  <code>MONGO_INITDB_ROOT_PASSWORD</code>).
+</p>
+<img
+  src="images/126.png"
+  alt="Створення файлу змінних середовища mongo.env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Створено конфігураційний файл <code>docker-compose.yaml</code> з описом
+  сервісу <code>mongodb</code>, підключенням іменованого тому
+  <code>data:/data/db</code> та файлу змінних <code>./env/mongo.env</code>.
+</p>
+<img
+  src="images/127.png"
+  alt="Вміст файлу docker-compose.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Очищено невикористовувані образи та зупинені контейнери командами
+  <code>sudo docker image prune && sudo docker container prune</code>.
+</p>
+<img
+  src="images/128.png"
+  alt="Очищення образів та контейнерів Docker"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Запущено стек сервісів командою
+  <code>sudo docker compose up</code> (автоматично створено том, мережу та
+  контейнер <code>mongodb-1</code>).
+</p>
+<img
+  src="images/129.png"
+  alt="Запуск Docker Compose"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Перевірено список усіх контейнерів (включно із зупиненими після завершення
+  <code>docker compose up</code>) командою <code>sudo docker ps -a</code>.
+</p>
+<img
+  src="images/130.png"
+  alt="Перевірка стану контейнерів через docker ps -a"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -1,0 +1,65 @@
+<h3>
+  Підготовка багатосервісного додатку та збірка образів для мережевої взаємодії
+  в Kubernetes
+</h3>
+
+<p>
+  1. Очищено попередні ресурси у просторі імен за замовчуванням (<code
+    >kubectl delete deployment --all &amp;&amp; kubectl delete service
+    --all</code
+  >) та перевірено структуру директорії проєкту
+  <code>kub-network-01-starting-setup</code> (<code>auth-api</code>,
+  <code>users-api</code>, <code>tasks-api</code>, <code>frontend</code>,
+  <code>kubernetes</code>).
+</p>
+<img
+  src="images/193.png"
+  alt="Очищення ресурсів кластера та огляд структури проєкту"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено директорію <code>tasks-api/tasks</code> та порожній файл даних
+  <code>tasks.txt</code> для коректної роботи сервісу завдань.
+</p>
+<img
+  src="images/194.png"
+  alt="Створення директорії та файлу tasks.txt у tasks-api"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Налаштовано багатоетапний (multi-stage) <code>frontend/Dockerfile</code>:
+  збірка React-додатку на базі <code>node:14-alpine</code> та роздача статичних
+  файлів через вебсервер <code>nginx:stable-alpine</code>.
+</p>
+<img
+  src="images/195.png"
+  alt="Мультистейдж Dockerfile для фронтенду з Nginx"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Створено конфігураційний файл <code>frontend/nginx.conf</code> із
+  налаштуванням зворотного проксі (<code
+    >proxy_pass http://tasks-service.default:8000/;</code
+  >) для маршрутизації запитів <code>/api/</code> до внутрішнього сервісу
+  Kubernetes.
+</p>
+<img
+  src="images/196.png"
+  alt="Конфігурація зворотного проксі у frontend/nginx.conf"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Виконано послідовну локальну збірку Docker-образів для всіх чотирьох
+  мікросервісів проєкту: <code>kub-demo-auth:latest</code>,
+  <code>kub-demo-users:latest</code>, <code>kub-demo-tasks:latest</code> та
+  <code>kub-demo-frontend:latest</code>.
+</p>
+<img
+  src="images/197.png"
+  alt="Збірка Docker-образів для auth-api, users-api, tasks-api та frontend"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

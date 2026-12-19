@@ -1,0 +1,55 @@
+<h3>
+  Утилітарні контейнери (Utility Containers): виконання команд у контейнерах
+</h3>
+
+<p>
+  1. Запущено інтерактивний контейнер на базі образу <code>node</code> у
+  фоновому режимі командою <code>sudo docker run -it -d node</code>.
+</p>
+<img
+  src="images/136.png"
+  alt="Запуск контейнера node у фоновому інтерактивному режимі"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перевірено запущений контейнер та його згенероване ім'я
+  (<code>charming_rubin</code>) командою <code>sudo docker ps</code>.
+</p>
+<img
+  src="images/137.png"
+  alt="Перевірка імені запущеного контейнера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Виконано інтерактивну команду <code>npm init</code> всередині працюючого
+  контейнера за допомогою
+  <code>sudo docker exec -it charming_rubin npm init</code>.
+</p>
+<img
+  src="images/138.png"
+  alt="Виконання npm init через docker exec"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Зупинено фоновий контейнер командою
+  <code>sudo docker stop charming_rubin</code>.
+</p>
+<img
+  src="images/139.png"
+  alt="Зупинка контейнера charming_rubin"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Продемонстровано прямий запуск одноразової команди без попереднього старту
+  фонового контейнера за допомогою
+  <code>sudo docker run -it node npm init</code>.
+</p>
+<img
+  src="images/140.png"
+  alt="Прямий запуск утилітарної команди через docker run"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

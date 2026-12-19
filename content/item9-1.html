@@ -1,0 +1,91 @@
+<h3>
+  Розгортання Docker-контейнера на віртуальній машині Google Cloud (Compute
+  Engine)
+</h3>
+
+<p>
+  1. Огляд інстансу віртуальної машини <code>web-infrasrtructure</code> у
+  консолі Google Cloud (вкладка Details, інструменти керування та моніторингу).
+</p>
+<img
+  src="images/153.png"
+  alt="Огляд інстансу web-infrasrtructure у Google Cloud"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перевірено базову інформацію інстансу: локація
+  <code>europe-central2-c</code>, завантажувальний образ
+  <code>ubuntu-2604-resolute-amd64-v20261119</code>, архітектура
+  <code>X86_64</code>, статус <code>Running</code>.
+</p>
+<img
+  src="images/154.png"
+  alt="Базова інформація про віртуальну машину"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Переглянуто додаткові параметри керування інстансом (статус обслуговування,
+  захист від видалення, резервування ресурсів).
+</p>
+<img
+  src="images/155.png"
+  alt="Параметри керування інстансом VM"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено конфігурацію апаратних ресурсів машини: тип
+  <code>e2-standard-2</code> (2 vCPUs, 8 GB пам'яті), процесорна платформа
+  <code>AMD Rome</code>.
+</p>
+<img
+  src="images/156.png"
+  alt="Апаратна конфігурація Machine configuration"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено мережеві налаштування та правила брандмауера (Firewalls):
+  увімкнено вхідний <code>HTTP</code> та <code>HTTPS</code> трафік (мережеві
+  теги <code>http-server</code>, <code>https-server</code>).
+</p>
+<img
+  src="images/157.png"
+  alt="Мережеві налаштування та правила брандмауера"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. У директорії проєкту <code>deployment-01-starting-setup</code> виконано
+  збірку Docker-образу <code>fisrt-deploy</code> командою
+  <code>sudo docker build -t fisrt-deploy .</code>.
+</p>
+<img
+  src="images/158.png"
+  alt="Збірка образу fisrt-deploy на сервері"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Запущено контейнер <code>my-app</code> у фоновому режимі з пробросом
+  стандартного веб-порту <code>80:80</code> командою
+  <code>sudo docker run -d -p 80:80 --name my-app fisrt-deploy</code>.
+</p>
+<img
+  src="images/159.png"
+  alt="Запуск контейнера my-app на порту 80"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Перевірено доступність розгорнутого додатку у браузері за зовнішньою
+  IP-адресою віртуальної машини (<code>http://34.158.233.158</code>) — сторінка
+  успішно завантажилась.
+</p>
+<img
+  src="images/160.png"
+  alt="Перевірка роботи додатку за публічною IP-адресою у браузері"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

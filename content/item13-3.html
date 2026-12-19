@@ -1,0 +1,25 @@
+<h3>Управління змінними середовища у Kubernetes за допомогою ConfigMap</h3>
+
+<p>
+  1. Створено декларативний маніфест <code>enviroment.yaml</code> для об'єкта
+  <code>ConfigMap</code> з іменем <code>data-store-env</code> (параметр
+  <code>folder: story</code>) та застосовано його в кластері командою
+  <code>kubectl apply -f enviroment.yaml</code>.
+</p>
+<img
+  src="images/190.png"
+  alt="Створення та застосування ConfigMap data-store-env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Оновлено маніфест <code>deployment.yaml</code> для передачі змінної
+  середовища <code>STORY_FOLDER</code> у контейнер <code>story</code> за
+  допомогою посилання <code>configMapKeyRef</code> на ключ
+  <code>folder</code> зі створеного <code>ConfigMap</code>.
+</p>
+<img
+  src="images/191.png"
+  alt="Підключення змінної середовища з ConfigMap у deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

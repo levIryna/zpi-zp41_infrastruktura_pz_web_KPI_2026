@@ -1,0 +1,70 @@
+<h3>
+  Керування Deployment, створення Service (NodePort) та масштабування реплік у
+  Kubernetes
+</h3>
+
+<p>
+  1. Створено об'єкт <code>Deployment</code> з іменем <code>node-app</code> на
+  базі образу <code>my-node-app:v1</code> (порт <code>3000</code>) та
+  застосовано патч для встановлення політики
+  <code>imagePullPolicy: Never</code>.
+</p>
+<img
+  src="images/167.png"
+  alt="Створення та патч Deployment node-app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Перевірено стан створеного <code>Deployment</code> та пов'язаних із ним
+  подів командою <code>kubectl get deployments,pods</code>.
+</p>
+<img
+  src="images/168.png"
+  alt="Перевірка статусу Deployment та подів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Відкрито мережевий доступ до <code>Deployment</code> шляхом створення
+  сервісу типу <code>NodePort</code> командою
+  <code>kubectl expose deployment node-app --type=NodePort --port=3000</code>.
+</p>
+<img
+  src="images/169.png"
+  alt="Створення сервісу NodePort через kubectl expose"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Перевірено параметри створеного сервісу <code>node-app</code> (внутрішній
+  <code>CLUSTER-IP</code> та виділений зовнішній порт вузла <code>30483</code>)
+  командою <code>kubectl get service node-app</code>.
+</p>
+<img
+  src="images/170.png"
+  alt="Інформація про сервіс node-app"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Збільшено кількість реплік додатку до 3 екземплярів командою
+  <code>kubectl scale deployment node-app --replicas=3</code> та перевірено
+  список подів за міткою <code>app=node-app</code>.
+</p>
+<img
+  src="images/171.png"
+  alt="Масштабування Deployment до 3 реплік"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Зменшено кількість реплік до 2 екземплярів командою
+  <code>kubectl scale deployment node-app --replicas=2</code> та перевірено
+  оновлений стан розгортання.
+</p>
+<img
+  src="images/172.png"
+  alt="Зменшення кількості реплік Deployment до 2"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

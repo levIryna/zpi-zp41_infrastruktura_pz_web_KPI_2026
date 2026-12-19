@@ -1,0 +1,103 @@
+<h3>
+  Створення маніфестів Kubernetes (Deployments та Services) для мікросервісної
+  архітектури та розгортання в кластері
+</h3>
+
+<p>
+  1. Створено директорію <code>kubernetes</code> та маніфест
+  <code>auth-service.yaml</code> (тип <code>ClusterIP</code>, порт
+  <code>80</code>) для внутрішньої взаємодії із сервісом автентифікації.
+</p>
+<img
+  src="images/198.png"
+  alt="Створення сервісу auth-service.yaml типу ClusterIP"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено маніфест розгортання <code>auth-deployment.yaml</code> на базі
+  локального образу <code>kub-demo-auth:latest</code> з політикою
+  <code>imagePullPolicy: Never</code>.
+</p>
+<img
+  src="images/199.png"
+  alt="Створення Deployment auth-deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Створено маніфест <code>users-service.yaml</code> типу
+  <code>LoadBalancer</code> для відкриття зовнішнього доступу до мікросервісу
+  користувачів на порту <code>8080</code>.
+</p>
+<img
+  src="images/200.png"
+  alt="Створення сервісу users-service.yaml типу LoadBalancer"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Створено маніфест <code>users-deployment.yaml</code> (образ
+  <code>kub-demo-users:latest</code>), у якому передано внутрішню DNS-адресу
+  сервісу автентифікації через змінну середовища
+  <code>AUTH_ADDRESS: "auth-service.default"</code>.
+</p>
+<img
+  src="images/201.png"
+  alt="Створення Deployment users-deployment.yaml зі змінною AUTH_ADDRESS"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Створено маніфест <code>tasks-service.yaml</code> типу
+  <code>LoadBalancer</code> для сервісу завдань на порту <code>8000</code>.
+</p>
+<img
+  src="images/202.png"
+  alt="Створення сервісу tasks-service.yaml типу LoadBalancer"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Створено маніфест <code>tasks-deployment.yaml</code> (образ
+  <code>kub-demo-tasks:latest</code>) зі змінними середовища
+  <code>AUTH_ADDRESS: "auth-service.default"</code> та
+  <code>TASKS_FOLDER: "tasks"</code>.
+</p>
+<img
+  src="images/203.png"
+  alt="Створення Deployment tasks-deployment.yaml зі змінними середовища"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Створено маніфест <code>frontend-service.yaml</code> типу
+  <code>LoadBalancer</code> для фронтенд-додатку на порту <code>80</code>.
+</p>
+<img
+  src="images/204.png"
+  alt="Створення сервісу frontend-service.yaml типу LoadBalancer"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Створено маніфест <code>frontend-deployment.yaml</code> на базі зібраного
+  образу <code>kub-demo-frontend:latest</code>.
+</p>
+<img
+  src="images/205.png"
+  alt="Створення Deployment frontend-deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  9. Застосовано всі створені маніфести одночасно командою
+  <code>kubectl apply -f kubernetes/</code> та перевірено статус розгортань,
+  сервісів і подів у кластері (<code>kubectl get deployments,services,pods</code
+  >).
+</p>
+<img
+  src="images/206.png"
+  alt="Застосування всіх маніфестів із директорії kubernetes та перевірка стану кластера"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

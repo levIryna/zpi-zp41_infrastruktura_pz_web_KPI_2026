@@ -1,0 +1,61 @@
+<h3>Docker Compose: конфігурація сервісів Backend та Frontend (повний стек)</h3>
+
+<p>
+  1. Додано конфігурацію сервісу <code>backend</code> у файл
+  <code>docker-compose.yaml</code> зі збіркою з <code>./backend</code>,
+  пробросом порту <code>80:80</code>, підключенням томів (<code>logs</code>,
+  Bind Mount коду, анонімний том для <code>node_modules</code>), змінних
+  середовища та залежністю <code>depends_on: mongodb</code>.
+</p>
+<img
+  src="images/131.png"
+  alt="Конфігурація сервісу backend у docker-compose.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено файл <code>backend.env</code> із обліковими даними для підключення
+  бекенду до бази даних (<code>MONGODB_USERNAME</code>,
+  <code>MONGODB_PASSWORD</code>).
+</p>
+<img
+  src="images/132.png"
+  alt="Вміст файлу backend.env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Додано сервіс <code>frontend</code> у <code>docker-compose.yaml</code> з
+  портом <code>3000:3000</code>, Bind Mount для
+  <code>./frontend/src:/app/src</code>, інтерактивним режимом (<code
+    >stdin_open: true</code
+  >, <code>tty: true</code>) та оголошенням іменованих томів <code>data</code> і
+  <code>logs</code>.
+</p>
+<img
+  src="images/133.png"
+  alt="Конфігурація сервісу frontend та томів у docker-compose.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено весь стек сервісів — фронтенд успішно скомпільовано (<code
+    >Compiled successfully!</code
+  >) та запущено на порту <code>3000</code>.
+</p>
+<img
+  src="images/134.png"
+  alt="Успішна компіляція фронтенду в Docker Compose"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено стан усіх трьох контейнерів проєкту (<code>frontend-1</code>,
+  <code>backend-1</code>, <code>mongodb-1</code>) після завершення роботи стеку
+  командою <code>sudo docker ps -a</code>.
+</p>
+<img
+  src="images/135.png"
+  alt="Список контейнерів Docker Compose через docker ps -a"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

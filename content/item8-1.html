@@ -1,0 +1,80 @@
+<h3>
+  Розгортання багатоконтейнерного додатку Laravel (Nginx + PHP-FPM + MySQL)
+  через Docker Compose
+</h3>
+
+<p>
+  1. Створено директорію <code>nginx</code> та порожній конфігураційний файл
+  <code>nginx.conf</code> у проєкті <code>laravel-03-start</code>.
+</p>
+<img
+  src="images/141.png"
+  alt="Створення директорії та файлу конфігурації Nginx"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Налаштовано конфігурацію віртуального хоста Nginx для прослуховування порту
+  <code>80</code> та перенаправлення PHP-запитів на контейнер
+  <code>php:9000</code> через FastCGI.
+</p>
+<img
+  src="images/142.png"
+  alt="Конфігурація nginx.conf для Laravel"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Описано сервіси <code>server</code> (Nginx з портом <code>8000:80</code>,
+  монтуванням коду та конфігурації) і <code>php</code> у файлі
+  <code>docker-compose.yaml</code>.
+</p>
+<img
+  src="images/143.png"
+  alt="Початкова конфігурація сервісів server та php у docker-compose.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Створено <code>php.dockerfile</code> на базі образу
+  <code>php:8.0-fpm-alpine</code> із встановленням розширень <code>pdo</code>,
+  <code>pdo_mysql</code> та налаштуванням прав доступу для
+  <code>www-data</code>.
+</p>
+<img
+  src="images/144.png"
+  alt="Вміст файлу php.dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Створено директорію <code>env</code> та файл <code>mysql.env</code> для
+  параметрів бази даних MySQL.
+</p>
+<img
+  src="images/145.png"
+  alt="Створення файлу змінних середовища mysql.env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Заповнено файл <code>mysql.env</code> обліковими даними бази даних
+  (<code>MYSQL_DATABASE</code>, <code>MYSQL_USER</code>,
+  <code>MYSQL_PASSWORD</code>, <code>MYSQL_ROOT_PASSWORD</code>).
+</p>
+<img
+  src="images/146.png"
+  alt="Вміст файлу mysql.env"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Додано сервіс <code>mysql</code> (образ <code>mysql:5.7</code>) із
+  підключенням <code>./env/mysql.env</code> до фінальної конфігурації
+  <code>docker-compose.yaml</code>.
+</p>
+<img
+  src="images/147.png"
+  alt="Фінальна конфігурація docker-compose.yaml із сервісами server, php та mysql"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

@@ -1,0 +1,73 @@
+<h3>
+  Перші кроки в Kubernetes: встановлення <code>kubectl</code> та запуск першого
+  поду
+</h3>
+
+<p>
+  1. Завантажено та встановлено утиліту командного рядка
+  <code>kubectl</code> (версія клієнта <code>v1.37.4</code>) у системну
+  директорію <code>/usr/local/bin/kubectl</code>.
+</p>
+<img
+  src="images/161.png"
+  alt="Встановлення kubectl у Linux"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. У директорії проєкту <code>kub-action-01-starting-setup</code> виконано
+  збірку локального Docker-образу <code>my-node-app:v1</code> командою
+  <code>sudo docker build -t my-node-app:v1 .</code>.
+</p>
+<img
+  src="images/162.png"
+  alt="Збірка локального образу my-node-app:v1"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перевірено наявність зібраних локальних образів
+  <code>my-node-app</code> (<code>latest</code> та <code>v1</code>) за допомогою
+  <code>sudo docker images | grep my-node-app</code>.
+</p>
+<img
+  src="images/163.png"
+  alt="Перевірка локальних Docker-образів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено тестовий под <code>test-pod</code> із локального образу без
+  завантаження з реєстру командою
+  <code
+    >kubectl run test-pod --image=my-node-app:v1 --image-pull-policy=Never
+    --port=3000</code
+  >.
+</p>
+<img
+  src="images/164.png"
+  alt="Створення поду test-pod через kubectl run"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено статус поду командою
+  <code>kubectl get pod test-pod</code> (виявлено статус
+  <code>ErrImageNeverPull</code>, оскільки образ зібрано в локальному
+  Docker-демоні хоста, а не всередині середовища кластера).
+</p>
+<img
+  src="images/165.png"
+  alt="Перевірка статусу test-pod із помилкою ErrImageNeverPull"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Видалено тестовий под із простору імен за замовчуванням командою
+  <code>kubectl delete pod test-pod</code>.
+</p>
+<img
+  src="images/166.png"
+  alt="Видалення поду test-pod"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

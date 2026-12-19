@@ -1,0 +1,61 @@
+<h3>
+  Утилітарний контейнер Composer та створення проєкту Laravel через Docker
+  Compose
+</h3>
+
+<p>
+  1. Перейшли до директорії <code>dockerfiles</code> та створили файл
+  <code>composer.dockerfile</code>.
+</p>
+<img
+  src="images/148.png"
+  alt="Створення файлу composer.dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Налаштовано <code>composer.dockerfile</code> на базі офіційного образу
+  <code>composer:latest</code> із робочою директорією
+  <code>/var/www/html</code> та точкою входу
+  <code>composer --ignore-platform-reqs</code>.
+</p>
+<img
+  src="images/149.png"
+  alt="Вміст файлу composer.dockerfile"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Додано утилітарний сервіс <code>composer</code> до
+  <code>docker-compose.yaml</code> для генерації файлів безпосередньо у
+  змонтовану директорію проєкту.
+</p>
+<img
+  src="images/150.png"
+  alt="Додавання сервісу composer у docker-compose.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Запущено одноразовий контейнер командою
+  <code
+    >sudo docker compose run --rm composer create-project --prefer-dist
+    laravel/laravel .</code
+  >
+  для ініціалізації каркасу Laravel.
+</p>
+<img
+  src="images/151.png"
+  alt="Створення проєкту Laravel через docker compose run"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Перевірено вміст директорії <code>./src</code> командою <code>ls</code> —
+  усі системні файли та залежності Laravel успішно згенеровано.
+</p>
+<img
+  src="images/152.png"
+  alt="Перевірка згенерованої структури проєкту Laravel у директорії src"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

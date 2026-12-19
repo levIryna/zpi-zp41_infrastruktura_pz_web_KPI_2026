@@ -31,7 +31,7 @@ const MENU_DATA = [
     id: "item3",
     label: "Секція 3",
     subItems: [
-      { id: "item3-1", label: "Урок 42-26", file: "content/item3-1.html" },
+      { id: "item3-1", label: "Урок 42-46", file: "content/item3-1.html" },
       { id: "item3-2", label: "Урок 47-51", file: "content/item3-2.html" },
       { id: "item3-3", label: "Урок 52-55", file: "content/item3-3.html" },
       { id: "item3-4", label: "Урок 56-67", file: "content/item3-4.html" },
@@ -58,57 +58,80 @@ const MENU_DATA = [
   {
     id: "item6",
     label: "Секція 6",
-    subItems: [],
+    subItems: [
+      { id: "item6-1", label: "Урок 91-96", file: "content/item6-1.html" },
+      { id: "item6-2", label: "Урок 97-101", file: "content/item6-2.html" },
+    ],
   },
   {
     id: "item7",
     label: "Секція 7",
-    subItems: [],
+    subItems: [
+      { id: "item7-1", label: "Урок 102-110", file: "content/item7-1.html" },
+    ],
   },
   {
     id: "item8",
     label: "Секція 8",
-    subItems: [],
+    subItems: [
+      { id: "item8-1", label: "Урок 111-115", file: "content/item8-1.html" },
+      { id: "item8-2", label: "Урок 116-123", file: "content/item8-2.html" },
+    ],
   },
   {
     id: "item9",
     label: "Секція 9",
-    subItems: [],
+    subItems: [
+      { id: "item9-1", label: "Урок 124-162", file: "content/item9-1.html" },
+    ],
   },
   {
     id: "item10",
     label: "Секція 10",
-    subItems: [],
+    subItems: [
+      { id: "item10-1", label: "Урок 163-170", file: "content/item10-1.html" },
+    ],
   },
   {
     id: "item11",
     label: "Секція 11",
-    subItems: [],
+    subItems: [
+      { id: "item11-1", label: "Урок 171-180", file: "content/item11-1.html" },
+    ],
   },
   {
     id: "item12",
     label: "Секція 12",
-    subItems: [],
+    subItems: [
+      { id: "item12-1", label: "Урок 181-189", file: "content/item12-1.html" },
+      { id: "item12-2", label: "Урок 190-193", file: "content/item12-2.html" },
+      { id: "item12-3", label: "Урок 194-207", file: "content/item12-3.html" },
+    ],
   },
   {
     id: "item13",
     label: "Секція 13",
-    subItems: [],
+    subItems: [
+      { id: "item13-1", label: "Урок 208-213", file: "content/item13-1.html" },
+      { id: "item13-2", label: "Урок 214-222", file: "content/item13-2.html" },
+      { id: "item13-3", label: "Урок 223-225", file: "content/item13-3.html" },
+    ],
   },
   {
     id: "item14",
     label: "Секція 14",
-    subItems: [],
+    subItems: [
+      { id: "item14-1", label: "Урок 226-231", file: "content/item14-1.html" },
+      { id: "item14-2", label: "Урок 232-242", file: "content/item14-2.html" },
+    ],
   },
   {
     id: "item15",
     label: "Секція 15",
-    subItems: [],
-  },
-  {
-    id: "item16",
-    label: "Секція 16",
-    subItems: [],
+    subItems: [
+      { id: "item15-1", label: "Урок 243-258", file: "content/item15-1.html" },
+      ,
+    ],
   },
 ];
 

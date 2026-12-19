@@ -1,0 +1,80 @@
+<h3>
+  Переконфігурація мікросервісів та повторне розгортання мережевої
+  інфраструктури в Kubernetes
+</h3>
+
+<p>
+  2. Підтверджено відсутність активних ресурсів у просторі імен за замовчуванням
+  та перевірено вміст робочої директорії проєкту.
+</p>
+<img
+  src="images/207.png"
+  alt="Перевірка чистого стану кластера та структури директорії"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Перестворено маніфест <code>kubernetes/auth-service.yaml</code> типу
+  <code>ClusterIP</code> із перенаправленням трафіку на порт <code>3000</code>.
+</p>
+<img
+  src="images/208.png"
+  alt="Оновлення сервісу auth-service.yaml на порт 3000"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Оновлено маніфест <code>kubernetes/auth-deployment.yaml</code> (образ
+  <code>kub-dep-auth:latest</code>) із додаванням змінної середовища
+  <code>TOKEN_KEY</code> для генерації токенів автентифікації.
+</p>
+<img
+  src="images/209.png"
+  alt="Оновлення Deployment auth-deployment.yaml зі змінною TOKEN_KEY"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Створено маніфест <code>kubernetes/users-service.yaml</code> типу
+  <code>LoadBalancer</code> із зовнішнім портом <code>80</code> та цільовим
+  портом контейнера <code>3000</code>.
+</p>
+<img
+  src="images/210.png"
+  alt="Створення сервісу users-service.yaml з targetPort 3000"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Оновлено маніфест <code>kubernetes/users-deployment.yaml</code> (образ
+  <code>kub-dep-users:latest</code>) із підключенням до хмарної бази даних
+  MongoDB Atlas (<code>MONGODB_CONNECTION_URI</code>) та адресою сервісу
+  автентифікації (<code>AUTH_API_ADDRESSS: "auth-service.default:3000"</code>).
+</p>
+<img
+  src="images/211.png"
+  alt="Оновлення Deployment users-deployment.yaml з підключенням до MongoDB"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Застосовано оновлену конфігурацію всіх сервісів і розгортань (<code
+    >kubectl apply -f kubernetes/</code
+  >) та перевірено створення подів і мережевих портів.
+</p>
+<img
+  src="images/212.png"
+  alt="Повторне розгортання маніфестів та перевірка подів і сервісів"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  8. Отримано зовнішню URL-адресу доступу до сервісу користувачів
+  (<code>http://192.168.49.2:30615</code>) за допомогою команди
+  <code>minikube service users-service --url</code>.
+</p>
+<img
+  src="images/213.png"
+  alt="Отримання URL-адреси сервісу users-service через minikube"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

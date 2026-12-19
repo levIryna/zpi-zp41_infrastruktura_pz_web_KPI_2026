@@ -1,0 +1,83 @@
+<h3>
+  Управління сховищами даних у Kubernetes: Volumes, hostPath, PersistentVolume
+  (PV) та PersistentVolumeClaim (PVC)
+</h3>
+
+<p>
+  1. Налаштовано тимчасовий том типу <code>emptyDir</code> у маніфесті
+  <code>deployment1.yaml</code> та змонтовано його у директорію контейнера
+  <code>/app/story</code>.
+</p>
+<img
+  src="images/183.png"
+  alt="Налаштування тому emptyDir у deployment1.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Змінено тип тому на <code>hostPath</code> (шлях <code>/data</code> на вузлі
+  з параметром <code>DirectoryOrCreate</code>) для збереження файлів
+  безпосередньо у файловій системі хост-машини.
+</p>
+<img
+  src="images/184.png"
+  alt="Конфігурація тому hostPath у deployment1.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Створено маніфест постійного тому
+  <code>host-pv.yaml</code> (<code>PersistentVolume</code>) обсягом
+  <code>1Gi</code> з класом сховища <code>standard</code> та режимом доступу
+  <code>ReadWriteOnce</code>.
+</p>
+<img
+  src="images/185.png"
+  alt="Створення маніфесту PersistentVolume host-pv.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  4. Створено запит на виділення ресурсу сховища
+  <code>host-pvc.yaml</code> (<code>PersistentVolumeClaim</code>) обсягом
+  <code>1Gi</code>, прив'язаний до тому <code>host-pv</code>.
+</p>
+<img
+  src="images/186.png"
+  alt="Створення маніфесту PersistentVolumeClaim host-pvc.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  5. Оновлено <code>deployment.yaml</code> для використання створеного
+  <code>PersistentVolumeClaim</code> (<code>claimName: host-pvc</code>) у секції
+  <code>volumes</code>.
+</p>
+<img
+  src="images/187.png"
+  alt="Підключення PersistentVolumeClaim до deployment.yaml"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  6. Застосовано всі три конфігураційні файли командою
+  <code>kubectl apply -f host-pv.yaml -f host-pvc.yaml -f deployment.yaml</code>
+  — об'єкти <code>host-pv</code>, <code>host-pvc</code> створено, а
+  <code>story-deployment</code> оновлено.
+</p>
+<img
+  src="images/188.png"
+  alt="Застосування PV, PVC та оновленого Deployment"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  7. Перевірено статус створених об'єктів командою
+  <code>kubectl get pv &amp;&amp; kubectl get pvc</code> — обидва ресурси
+  успішно зв'язані між собою (статус <code>Bound</code>).
+</p>
+<img
+  src="images/189.png"
+  alt="Перевірка статусу Bound для PV та PVC"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>

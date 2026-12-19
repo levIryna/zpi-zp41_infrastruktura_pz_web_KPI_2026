@@ -1,0 +1,40 @@
+<h3>
+  Декларативне розгортання додатку <code>story-deployment</code> та сервісу
+  <code>LoadBalancer</code> у Kubernetes
+</h3>
+
+<p>
+  1. Оновлено декларативний маніфест <code>deployment.yaml</code> для
+  розгортання <code>story-deployment</code> на 1 репліку на базі локального
+  образу <code>kub-data-demo:1</code> з політикою
+  <code>imagePullPolicy: Never</code> та міткою <code>app: story</code>.
+</p>
+<img
+  src="images/180.png"
+  alt="Створення декларативного маніфесту deployment.yaml для story-deployment"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  2. Створено декларативний маніфест <code>service.yaml</code> для сервісу типу
+  <code>LoadBalancer</code> (<code>story-service</code>), який приймає вхідний
+  TCP-трафік на порту <code>80</code> та перенаправляє його на порт
+  <code>3000</code> подів із селектором <code>app: story</code>.
+</p>
+<img
+  src="images/181.png"
+  alt="Створення маніфесту service.yaml типу LoadBalancer"
+  style="max-width: 100%; border: 1px solid #ccc; margin-bottom: 15px"
+/>
+
+<p>
+  3. Одночасно застосовано обидва конфігураційні файли командою
+  <code>kubectl apply -f deployment.yaml -f service.yaml</code> — об'єкти
+  <code>deployment.apps/story-deployment</code> та
+  <code>service/story-service</code> успішно створено.
+</p>
+<img
+  src="images/182.png"
+  alt="Застосування маніфестів deployment.yaml та service.yaml"
+  style="max-width: 100%; border: 1px solid #ccc"
+/>
