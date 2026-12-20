@@ -25,6 +25,11 @@ const MENU_DATA = [
         label: "Урок 36 - Assignment",
         file: "content/item2-7.html",
       },
+      {
+        id: "item2-8",
+        label: "Тести",
+        file: "content/item2-8.html",
+      },
     ],
   },
   {
@@ -36,6 +41,7 @@ const MENU_DATA = [
       { id: "item3-3", label: "Урок 52-55", file: "content/item3-3.html" },
       { id: "item3-4", label: "Урок 56-67", file: "content/item3-4.html" },
       { id: "item3-5", label: "Урок 58-65", file: "content/item3-5.html" },
+      { id: "item3-6", label: "Тести", file: "content/item3-6.html" },
     ],
   },
   {
@@ -44,6 +50,7 @@ const MENU_DATA = [
     subItems: [
       { id: "item4-1", label: "Урок 66-72", file: "content/item4-1.html" },
       { id: "item4-2", label: "Урок 73-78", file: "content/item4-2.html" },
+      { id: "item4-3", label: "Тести", file: "content/item4-3.html" },
     ],
   },
   {
@@ -61,6 +68,7 @@ const MENU_DATA = [
     subItems: [
       { id: "item6-1", label: "Урок 91-96", file: "content/item6-1.html" },
       { id: "item6-2", label: "Урок 97-101", file: "content/item6-2.html" },
+      { id: "item6-3", label: "Тести", file: "content/item6-3.html" },
     ],
   },
   {
@@ -97,6 +105,7 @@ const MENU_DATA = [
     label: "Секція 11",
     subItems: [
       { id: "item11-1", label: "Урок 171-180", file: "content/item11-1.html" },
+      { id: "item11-2", label: "Тести", file: "content/item11-2.html" },
     ],
   },
   {
@@ -130,6 +139,18 @@ const MENU_DATA = [
     label: "Секція 15",
     subItems: [
       { id: "item15-1", label: "Урок 243-258", file: "content/item15-1.html" },
+      ,
+    ],
+  },
+  {
+    id: "item16",
+    label: "Підсумування",
+    subItems: [
+      {
+        id: "item16-1",
+        label: "Особистий кабінет та сертифікат",
+        file: "content/item16-1.html",
+      },
       ,
     ],
   },
